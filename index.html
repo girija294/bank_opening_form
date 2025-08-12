@@ -1,86 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Account Opening Form</title>
-    <link rel="stylesheet" href="form.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Account Registration</title>
+<link rel="stylesheet" href="form.css">
 </head>
-
 <body>
 
-    <div class="container">
-        <h2>Bank Account Opening Form</h2>
-        <form id="bankForm">
-            <label>Full Name:</label>
-            <input type="text" id="name" required>
-            <label>Father's Name:</label>
-            <input type="text" id="name" required>
+<div class="decor decor-left"></div>
+<div class="decor decor-right"></div>
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
 
+<div class="container">
+    <h2>🏦 Bank Account Registration</h2>
+    <form id="bankForm">
 
-            <label>Date of Birth:</label>
-            <input type="date" id="dob" required>
+        <label>Full Name:</label>
+        <input type="text" id="fullName" required>
 
-            <label>Email:</label>
-            <input type="email" id="email" required>
+        <label>Father's Name:</label>
+        <input type="text" id="fatherName" required>
 
-            <label>Phone Number:</label>
-            <input type="tel" id="phone" pattern="[0-9]{10}" required placeholder="10-digit number">
+        <label>Date of Birth:</label>
+        <input type="date" id="dob" required>
 
-            <label>Address:</label>
-            <textarea id="address" rows="3" required></textarea>
+        <label>Email:</label>
+        <input type="email" id="email" required>
 
-            <label>Account Type:</label>
-            <select id="accountType" required>
-                <option value="">--Select--</option>
-                <option>Savings Account</option>
-                <option>Current Account</option>
-                <option>Fixed Deposit</option>
-            </select>
-            <label>Initial Deposit (₹):</label>
-            <input type="number" id="deposit" min="1000" required>
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" placeholder="10-digit number" required>
 
-            <button type="submit">Submit</button>
-            <p class="error" id="errorMsg"></p>
-        </form>
-    </div>
+        <label>Address:</label>
+        <textarea id="address" rows="3" required></textarea>
 
-    <script>
-        document.getElementById("bankForm").addEventListener("submit", function (event) {
-            event.preventDefault();
+        <label>Account Type:</label>
+        <select id="accountType" required>
+            <option value="">--Select--</option>
+            <option>Savings Account</option>
+            <option>Current Account</option>
+            <option>Fixed Deposit</option>
+        </select>
 
-            let name = document.getElementById("name").value.trim();
-            let dob = document.getElementById("dob").value;
-            let email = document.getElementById("email").value.trim();
-            let phone = document.getElementById("phone").value.trim();
-            let deposit = document.getElementById("deposit").value;
-            let errorMsg = document.getElementById("errorMsg");
+        <label>Initial Deposit (₹):</label>
+        <input type="number" id="deposit" min="1000" required>
 
-            errorMsg.textContent = "";
+        <button type="submit" class="animated-btn">Submit</button>
+        <p class="error" id="errorMsg"></p>
+    </form>
+</div>
 
-            if (name.length < 3) {
-                errorMsg.textContent = "Name must be at least 3 characters long.";
-                return;
-            }
-            if (!dob) {
-                errorMsg.textContent = "Please select your date of birth.";
-                return;
-            }
-            if (!/^\d{10}$/.test(phone)) {
-                errorMsg.textContent = "Phone number must be exactly 10 digits.";
-                return;
-            }
-            if (deposit < 1000) {
-                errorMsg.textContent = "Minimum deposit is ₹1000.";
-                return;
-            }
+<script>
+    function validateField(value, minLength, errorMsg, errorElement) {
+    if (value.trim().length < minLength) {
+        errorElement.textContent = errorMsg;
+        return false;
+    }
+    return true;
+}
 
-            alert("✅ Form Submitted Successfully!\nThank you for opening an account.");
-            document.getElementById("bankForm").reset();
-        });
-    </script>
+document.getElementById("bankForm").addEventListener("submit", function (event) {
+    event.preventDefault();
 
+    let fullName = document.getElementById("fullName").value;
+    let fatherName = document.getElementById("fatherName").value;
+    let dob = document.getElementById("dob").value;
+    let phone = document.getElementById("phone").value.trim();
+    let deposit = document.getElementById("deposit").value;
+    let errorMsg = document.getElementById("errorMsg");
+
+    errorMsg.textContent = "";
+
+    let validations = [
+        validateField(fullName, 3, "Full Name must be at least 3 characters.", errorMsg),
+        validateField(fatherName, 3, "Father's Name must be at least 3 characters.", errorMsg),
+        dob ? true : (errorMsg.textContent = "Please select Date of Birth.", false),
+        /^\d{10}$/.test(phone) ? true : (errorMsg.textContent = "Phone must be exactly 10 digits.", false),
+        deposit >= 1000 ? true : (errorMsg.textContent = "Minimum deposit is ₹1000.", false)
+    ];
+
+    for (let valid of validations) {
+        if (!valid) return;
+    }
+
+    alert("✅ Form Submitted Successfully!");
+    document.getElementById("bankForm").reset();
+});
+
+</script>
 </body>
-
 </html>
